@@ -1,293 +1,200 @@
-<div align="center">
+# 🚛 TransFleet — Fleet & Logistics Management Platform
 
-<img src="https://img.shields.io/badge/TransitOps-Fleet%20Management%20System-6366f1?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTIwIDhINEw2IDJoMTJsIDIgNnptMS4wMyA1LjFsLTEuMDMtNUgzLjk5TDMgMTMuMSBWMTloMXYxaDIwdi0xaDFWMTMuMXoiLz48L3N2Zz4=" alt="TransitOps" />
+A full-stack fleet management platform designed to simplify vehicle operations, driver management, trip planning, maintenance tracking, and financial operations.
 
-# 🚛 TransitOps — Intelligent Fleet Management System
+**Manage your fleet. Optimize operations. Stay in control.**
 
-**An AI-powered, full-stack fleet and logistics management platform built for the modern age.**  
-Dispatch smarter. Drive safer. Operate leaner.
-
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/React-18+-61DAFB?style=flat-square&logo=react&logoColor=black)](https://reactjs.org/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://mongodb.com/)
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org/)
-[![Vite](https://img.shields.io/badge/Vite-5+-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen?style=flat-square)]()
-
-<br/>
-
-> 🏆 **Built for the HACKIIITV 2024** — Designed to solve real-world fleet logistics challenges with a sleek, role-based, full-stack web application.
-
-<br/>
-
-[🚀 Live Demo](#) • [📖 API Docs](#api-reference) • [🐛 Report Bug](https://github.com/richastech-collab/odoo-hackathon-2026/issues) • [✨ Request Feature](https://github.com/richastech-collab/odoo-hackathon-2026/issues)
-
-</div>
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-18+-61DAFB?style=flat-square&logo=react&logoColor=black)
+![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-Build%20Tool-646CFF?style=flat-square&logo=vite&logoColor=white)
 
 ---
-
 
 ## 📋 Table of Contents
 
-- [🎯 Project Overview](#-project-overview)
-- [✨ Key Features](#-key-features)
-- [🏗️ Architecture](#️-architecture)
-- [⚙️ How It Works](#️-how-it-works)
-- [🛠️ Tech Stack](#️-tech-stack)
-- [📁 Project Structure](#-project-structure)
-- [🚀 Getting Started](#-getting-started)
-- [🔑 Environment Variables](#-environment-variables)
-- [📡 API Reference](#-api-reference)
-- [👥 Role-Based Access Control](#-role-based-access-control)
-- [🌟 Bonus Features](#-bonus-features)
-- [🔭 Future Scope](#-future-scope)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
-- [👨‍💻 Team](#-team)
+- [Overview](#-overview)
+- [Features](#-features)
+- [System Architecture](#️-system-architecture)
+- [Technology Stack](#️-technology-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Environment Configuration](#-environment-configuration)
+- [API Reference](#-api-reference)
+- [Role-Based Access Control](#-role-based-access-control)
+- [Roadmap](#-roadmap)
+- [Contributing](#-contributing)
 
 ---
 
-## 🎯 Project Overview
+## 🎯 Overview
 
-**TransitOps** is a comprehensive, production-grade **Fleet & Logistics Management System** that helps transport companies streamline their daily operations. From vehicle dispatching and driver monitoring to expense tracking and safety compliance — TransitOps brings everything under one intelligent roof.
+TransFleet is a fleet and logistics management platform that provides a centralized environment for managing transportation operations.
 
-### 🔍 The Problem We're Solving
+The platform brings together essential fleet management workflows, allowing organizations to manage vehicles, onboard drivers, coordinate trips, monitor maintenance activities, and maintain operational expense records.
 
-Fleet management today is **fragmented, manual, and error-prone**:
-- 📋 Dispatchers use spreadsheets for trip planning
-- 💸 Finance teams track fuel costs in separate tools
-- 🔧 Maintenance logs are on paper or lost entirely
-- 👤 No real-time visibility for managers
+### The Problem
 
-### 💡 Our Solution
+Managing transportation operations often involves disconnected systems and manual processes:
 
-A **single, unified platform** with:
-- Real-time fleet status tracking
-- Role-based access for every stakeholder (Manager → Driver → Finance → Safety)
-- Automated trip lifecycle management
-- Integrated expense and fuel tracking
-- Safety compliance monitoring
+- Vehicle and driver information is scattered across multiple records.
+- Trip assignments require manual coordination.
+- Maintenance schedules are difficult to track.
+- Fuel and operational expenses are maintained separately.
+- Managers lack a centralized overview of fleet activities.
+
+### The Approach
+
+TransFleet provides a centralized management platform with dedicated modules for fleet operations, trip management, maintenance, and financial tracking.
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
-### 🌐 Landing Page
-- **Premium UI** — Glassmorphism / Claymorphism design system
-- **Light/Dark Mode** — Persisted theme toggle with smooth transitions
-- **Animated Hero Section** — Dynamic fleet statistics counter
-- **How It Works Section** — Clean step-by-step user journey
-- **Bonus Features Strip** — Highlighting AI, analytics, and compliance tools
+### 🔐 Authentication & Access Management
 
-### 🔐 Authentication
-- JWT-based secure login with Bearer token
-- Role detection via `/api/auth/me` endpoint
-- Session persistence across page reloads via `sessionStorage`
-- Protected routes with role-based navigation guards
+- JWT-based authentication.
+- Secure password hashing.
+- Role-based access control.
+- Protected frontend routes.
+- Session persistence.
 
-### 🚗 Fleet / Vehicles Module
-- Add, edit, delete vehicles with full validation
-- Track: Registration No., Type, Capacity, Odometer, Acquisition Cost
-- Real-time status: `Available | On Trip | In Shop | Retired`
+### 🚗 Vehicle Management
+
+- Add, update, and remove vehicles.
+- Maintain vehicle registration information.
+- Track vehicle type and carrying capacity.
+- Monitor odometer readings.
+- Manage vehicle operational status.
 
 ### 👨‍✈️ Driver Management
-- Complete driver profiles with license info
-- Safety score tracking (0–100)
-- License expiry alerts with visual warnings
-- Status tracking: `Available | On Trip | Off Duty | Suspended`
 
-### 🗺️ Trip Lifecycle Management
-- Create draft trips with vehicle & driver assignment
-- Business rule enforcement: cargo weight vs. vehicle capacity check
-- One-click status transitions: `Draft → Dispatched → Completed | Cancelled`
-- Auto-update vehicle & driver availability on dispatch/completion
+- Maintain driver profiles.
+- Store driving license information.
+- Track driver availability.
+- Monitor safety scores.
+- Identify upcoming license expirations.
 
-### 🔧 Maintenance Logs
-- Log service entries with type, date, cost, and description
-- Pending/Completed status tracking
-- Auto-sets vehicle status to `In Shop` on new maintenance entry
-- Restores vehicle to `Available` on completion
+### 🗺️ Trip Management
 
-### 💰 Financial Operations
-- **Fuel Logs** — Track liters, cost-per-liter with auto-calculated total
-- **General Expenses** — Categorized operational costs (Tolls, Meals, etc.)
-- Tabbed interface for clean financial separation
+- Create and manage trips.
+- Assign vehicles and drivers.
+- Validate cargo weight against vehicle capacity.
+- Manage trip status transitions.
+- Synchronize vehicle and driver availability.
 
-### 📊 Dashboard & Reports
-- Fleet-wide KPI summary
-- Trip counts by status (Active, Completed, Cancelled, Draft)
-- Real-time MongoDB aggregations
+### 🔧 Maintenance Management
 
----
+- Record vehicle maintenance activities.
+- Track maintenance costs.
+- Maintain service descriptions and dates.
+- Monitor pending and completed maintenance.
+- Update vehicle availability based on maintenance status.
 
-## 🏗️ Architecture
+### 💰 Financial Management
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         TRANSITOPS                              │
-├──────────────────────────┬──────────────────────────────────────┤
-│      FRONTEND (React)    │         BACKEND (FastAPI)            │
-│                          │                                      │
-│  ┌────────────────────┐  │  ┌─────────────────────────────┐    │
-│  │  Landing Page      │  │  │  Routers (REST API)         │    │
-│  │  (Claymorphism UI) │  │  │  /api/auth   /api/vehicles  │    │
-│  └────────────────────┘  │  │  /api/drivers /api/trips    │    │
-│  ┌────────────────────┐  │  │  /api/maintenance           │    │
-│  │  Dashboard App     │  │  │  /api/expenses /api/reports  │    │
-│  │  (Role-based SPA)  │◄─┼──┤  /api/dashboard             │    │
-│  └────────────────────┘  │  └──────────────┬──────────────┘    │
-│  ┌────────────────────┐  │                 │                    │
-│  │  API Client        │──┼──────────────►  │  Motor (AsyncIO)   │
-│  │  (Bearer Token)    │  │                 │                    │
-│  └────────────────────┘  │  ┌──────────────▼──────────────┐    │
-│                          │  │      MongoDB Atlas           │    │
-└──────────────────────────┘  │  Collections:               │    │
-                              │  users, vehicles, drivers   │    │
-                              │  trips, maintenance,        │    │
-                              │  expenses                   │    │
-                              └─────────────────────────────┘    │
-                                                                   │
-└─────────────────────────────────────────────────────────────────┘
-```
+- Record fuel consumption.
+- Calculate fuel expenses.
+- Maintain general operational expenses.
+- Categorize transportation-related costs.
+
+### 📊 Dashboard & Reporting
+
+- Fleet overview and operational statistics.
+- Trip status summaries.
+- Centralized operational information.
+- Database-driven reporting.
 
 ---
 
-## ⚙️ How It Works
+## 🏗️ System Architecture
 
-> 📷 **Workflow Diagram** *(Add your workflow image here)*
+TransFleet follows a client-server architecture.
 
-
-<img src="<img width="11009" height="12093" alt="image" src="https://github.com/user-attachments/assets/125a9213-e3a3-4b61-864e-6145b6723523" />
-" alt="TransitOps" />
-
-
-
-### Step-by-Step Flow
-
+```text
+              TRANSFLEET PLATFORM
+                      |
+          +-----------+-----------+
+          |                       |
+     FRONTEND                 BACKEND
+      React                   FastAPI
+          |                       |
+     API Client              REST APIs
+          |                       |
+          +-----------+-----------+
+                      |
+                  MongoDB
+                      |
+          +-----------+-----------+
+          |           |           |
+        Users      Vehicles      Trips
+          |           |           |
+        Drivers   Maintenance   Expenses
 ```
-1. 🌐 User visits TransitOps Landing Page
-       ↓
-2. 🔐 Logs in with role-based credentials (Manager/Driver/Safety/Finance)
-       ↓
-3. 🏠 Redirected to Role-Specific Dashboard
-       ↓
-4. 🚗 Fleet Manager adds vehicles & onboards drivers
-       ↓
-5. 🗺️ Creates trip: assigns vehicle + driver, sets route & cargo weight
-       ↓
-6. ✅ System validates: capacity check, driver availability, vehicle status
-       ↓
-7. 🚀 Dispatches trip → Vehicle/Driver status auto-updates to "On Trip"
-       ↓
-8. ✔️ Marks trip complete → Resources freed back to "Available"
-       ↓
-9. 🔧 Maintenance logs vehicle downtime → Safety officer tracks compliance
-       ↓
-10. 💸 Finance team logs fuel/expenses → Reports generated automatically
-```
+
+### Application Flow
+
+1. Users access the TransFleet web application.
+2. Authentication validates user credentials.
+3. Users are directed to their respective dashboards.
+4. Authorized users manage vehicles and drivers.
+5. Fleet managers create trips and assign resources.
+6. The backend validates operational constraints.
+7. Trip status updates synchronize associated resources.
+8. Maintenance and financial records are maintained.
+9. Dashboard endpoints provide operational summaries.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
-### Frontend
-| Technology | Purpose | Version |
-|---|---|---|
-| **React** | UI Framework | 18+ |
-| **Vite** | Build Tool | 5+ |
-| **React Router DOM** | Client-side Routing | 6+ |
-| **Vanilla CSS** | Styling (Claymorphism) | — |
-| **CSS Custom Properties** | Theme System (Dark/Light) | — |
-
-### Backend
-| Technology | Purpose | Version |
-|---|---|---|
-| **FastAPI** | REST API Framework | 0.110+ |
-| **Motor** | Async MongoDB Driver | 3.7+ |
-| **PyJWT** | JWT Authentication | 2.8+ |
-| **Pydantic** | Data Validation | 2.x |
-| **bcrypt** | Password Hashing | 4.x |
-| **python-jose** | JWT Cryptography | 3.x |
-| **uvicorn** | ASGI Server | 0.28+ |
-
-### Database & Infrastructure
-| Technology | Purpose |
+| Category | Technology |
 |---|---|
-| **MongoDB Atlas** | Cloud NoSQL Database |
-| **Motor (AsyncIO)** | Non-blocking DB queries |
-| **GitHub** | Version Control |
+| Frontend | React.js |
+| Build Tool | Vite |
+| Routing | React Router |
+| Backend | FastAPI |
+| Programming Language | Python |
+| Database | MongoDB |
+| Database Driver | Motor |
+| Authentication | JWT |
+| Data Validation | Pydantic |
+| Password Security | bcrypt |
+| API Server | Uvicorn |
+| Version Control | Git & GitHub |
 
 ---
 
 ## 📁 Project Structure
 
-```
-odoo-hackathon-2026/
+```text
+TransFleet/
 │
-├── 📂 Frontend/
-│   ├── 📂 src/
-│   │   ├── 📂 api/
-│   │   │   └── client.js              # API client with auth token injection
-│   │   ├── 📂 app/
-│   │   │   ├── 📂 components/
-│   │   │   │   ├── layout/
-│   │   │   │   │   ├── AppLayout.jsx   # Dashboard shell with sidebar
-│   │   │   │   │   └── Header.jsx      # App header with user info
-│   │   │   │   └── ui/
-│   │   │   │       ├── DataTable.jsx   # Sortable, searchable table
-│   │   │   │       ├── ModalDialog.jsx # Reusable modal
-│   │   │   │       ├── Button.jsx      # Button variants
-│   │   │   │       ├── Input.jsx       # Form input with validation
-│   │   │   │       ├── Badge.jsx       # Status badges
-│   │   │   │       └── SelectDropdown.jsx
-│   │   │   ├── 📂 context/
-│   │   │   │   └── AuthContext.jsx     # JWT auth state management
-│   │   │   ├── 📂 pages/
-│   │   │   │   ├── VehiclesPage.jsx    # Fleet CRUD
-│   │   │   │   ├── DriversPage.jsx     # Driver management
-│   │   │   │   ├── TripsPage.jsx       # Trip lifecycle
-│   │   │   │   ├── MaintenancePage.jsx # Service logs
-│   │   │   │   ├── FinancePage.jsx     # Fuel & expenses
-│   │   │   │   ├── DashboardPage.jsx   # Analytics overview
-│   │   │   │   └── LoginPage.jsx       # Auth page
-│   │   │   └── 📂 router/
-│   │   │       └── AppRouter.jsx       # Protected routes
-│   │   ├── 📂 components/             # Landing page components
-│   │   │   ├── Navbar.jsx             # Responsive navbar + dark toggle
-│   │   │   ├── Hero.jsx               # Animated hero section
-│   │   │   ├── Features.jsx           # Feature cards
-│   │   │   ├── HowItWorks.jsx         # Step-by-step guide
-│   │   │   ├── DashboardMockup.jsx    # Interactive UI preview
-│   │   │   └── BonusStrip.jsx         # Bonus features banner
-│   │   ├── App.jsx                     # Root component + theme provider
-│   │   └── index.css                   # Global CSS design system
+├── Frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── app/
+│   │   │   ├── components/
+│   │   │   ├── context/
+│   │   │   ├── pages/
+│   │   │   └── router/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   └── index.css
 │   ├── index.html
 │   └── package.json
 │
-├── 📂 Backend/
-│   ├── 📂 routers/
-│   │   ├── auth.py                    # Register, Login, /me
-│   │   ├── vehicles.py                # CRUD + full validation
-│   │   ├── drivers.py                 # CRUD + license validation
-│   │   ├── expenses.py                # Fuel & general expense logs
-│   │   └── maintenance.py             # Service log management
-│   ├── 📂 app/
-│   │   ├── 📂 routes/
-│   │   │   ├── trips.py               # Trip lifecycle + status transitions
-│   │   │   ├── dashboard.py           # KPI aggregations
-│   │   │   └── reports.py             # Summary reports
-│   │   └── 📂 schemas/
-│   │       └── trip_schema.py         # Trip Pydantic model
-│   ├── 📂 models/
-│   │   ├── vehicles.py                # Vehicle Pydantic schema
-│   │   ├── drivers.py                 # Driver Pydantic schema
-│   │   ├── expenses.py                # Expense Pydantic schema
-│   │   └── maintenance.py             # Maintenance Pydantic schema
-│   ├── main.py                        # FastAPI app entry point
-│   ├── database.py                    # Motor async MongoDB connection
-│   ├── security.py                    # JWT + bcrypt + RBAC
-│   ├── config.py                      # Pydantic settings
+├── Backend/
+│   ├── routers/
+│   ├── app/
+│   │   ├── routes/
+│   │   └── schemas/
+│   ├── models/
+│   ├── main.py
+│   ├── database.py
+│   ├── security.py
+│   ├── config.py
 │   └── requirements.txt
 │
 └── README.md
@@ -299,201 +206,202 @@ odoo-hackathon-2026/
 
 ### Prerequisites
 
-- **Node.js** v18+ and **npm** v9+
-- **Python** 3.11+
-- **MongoDB Atlas** account (free tier works)
-- **Git**
+Make sure you have installed:
 
----
+- Node.js 18 or later
+- npm
+- Python 3.11 or later
+- MongoDB Atlas account or local MongoDB installation
+- Git
 
-### 📦 Backend Setup
+### Clone the Repository
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/richastech-collab/odoo-hackathon-2026.git
-cd odoo-hackathon-2026/Backend
+git clone https://github.com/gauravs2430/TransFleet.git
 
-# 2. Create a virtual environment
+cd TransFleet
+```
+
+### Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd Backend
+```
+
+Create a virtual environment:
+
+```bash
 python -m venv venv
+```
 
-# Activate (Windows)
-venv\Scripts\activate
+Activate the environment.
 
-# Activate (Mac/Linux)
+**macOS / Linux**
+
+```bash
 source venv/bin/activate
+```
 
-# 3. Install dependencies
+**Windows**
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
-# 4. Create your .env file (see Environment Variables section)
-cp .env.example .env
-# Edit .env with your MongoDB URI and secret key
+Configure your environment variables and start the server:
 
-# 5. Start the development server
+```bash
 python -m uvicorn main:app --reload --port 8000
 ```
 
-✅ Backend API is now running at: `http://127.0.0.1:8000`  
-📖 Interactive API Docs: `http://127.0.0.1:8000/docs`
+Backend API:
 
----
+`http://127.0.0.1:8000`
 
-### 💻 Frontend Setup
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### Frontend Setup
+
+Open another terminal:
 
 ```bash
-# Navigate to Frontend directory
-cd ../Frontend
+cd Frontend
+```
 
-# Install dependencies
+Install dependencies:
+
+```bash
 npm install
+```
 
-# Start the development server
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-✅ Frontend is now running at: `http://localhost:5173`
+Frontend:
+
+`http://localhost:5173`
 
 ---
 
-## 🔑 Environment Variables
+## 🔑 Environment Configuration
 
-Create a `.env` file in the `Backend/` directory:
+Create a `.env` file inside the `Backend/` directory.
 
 ```env
-# MongoDB Configuration
-MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/?retryWrites=true
-DATABASE_NAME=transitops
+MONGODB_URI=your_mongodb_connection_string
+DATABASE_NAME=transfleet
 
-# JWT Security
-SECRET_KEY=your-super-secret-key-change-in-production-minimum-32-chars
+SECRET_KEY=your_secret_key
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=1440
 ```
 
-> ⚠️ **Never commit your `.env` file.** It's already listed in `.gitignore`.
+**Important:** Never commit environment files, database credentials, or secret keys to GitHub.
 
 ---
 
 ## 📡 API Reference
 
-### 🔐 Authentication
+The backend exposes RESTful endpoints for the different platform modules.
 
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `POST` | `/api/auth/register` | Register a new user | ❌ |
-| `POST` | `/api/auth/login` | Login & get JWT token | ❌ |
-| `GET` | `/api/auth/me` | Get current user profile | ✅ |
+| Module | Method | Endpoint |
+|---|---|---|
+| Authentication | POST | `/api/auth/register` |
+| Authentication | POST | `/api/auth/login` |
+| Authentication | GET | `/api/auth/me` |
+| Vehicles | GET | `/api/vehicles` |
+| Vehicles | POST | `/api/vehicles` |
+| Vehicles | PUT | `/api/vehicles/{id}` |
+| Vehicles | DELETE | `/api/vehicles/{id}` |
+| Drivers | GET | `/api/drivers` |
+| Drivers | POST | `/api/drivers` |
+| Trips | GET | `/api/trips` |
+| Trips | POST | `/api/trips` |
+| Maintenance | GET | `/api/maintenance` |
+| Expenses | GET | `/api/expenses` |
+| Dashboard | GET | `/api/dashboard` |
+| Reports | GET | `/api/reports` |
 
-### 🚗 Vehicles
-
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/api/vehicles` | List all vehicles | ✅ |
-| `POST` | `/api/vehicles` | Add new vehicle | ✅ Admin/Manager |
-| `PUT` | `/api/vehicles/{id}` | Update vehicle | ✅ Admin/Manager |
-| `DELETE` | `/api/vehicles/{id}` | Delete vehicle | ✅ Admin/Manager |
-
-### 👨‍✈️ Drivers
-
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/api/drivers` | List all drivers | ✅ |
-| `POST` | `/api/drivers` | Add new driver | ✅ |
-| `PUT` | `/api/drivers/{id}` | Update driver | ✅ |
-| `DELETE` | `/api/drivers/{id}` | Delete driver | ✅ |
-
-### 🗺️ Trips
-
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/api/trips` | List all trips | ✅ |
-| `POST` | `/api/trips` | Create new draft trip | ✅ |
-| `POST` | `/api/trips/{id}/dispatch` | Dispatch trip | ✅ |
-| `POST` | `/api/trips/{id}/complete` | Mark trip complete | ✅ |
-| `POST` | `/api/trips/{id}/cancel` | Cancel a trip | ✅ |
-
-### 🔧 Maintenance
-
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/api/maintenance` | List all service logs | ✅ |
-| `POST` | `/api/maintenance` | Log new maintenance | ✅ |
-| `PUT` | `/api/maintenance/{id}` | Update service log | ✅ |
-| `DELETE` | `/api/maintenance/{id}` | Delete service log | ✅ |
-
-### 💸 Expenses
-
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/api/expenses` | List all expenses | ✅ |
-| `POST` | `/api/expenses` | Log new expense | ✅ |
-| `PUT` | `/api/expenses/{id}` | Update expense | ✅ |
-| `DELETE` | `/api/expenses/{id}` | Delete expense | ✅ |
-
-### 📊 Dashboard & Reports
-
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/api/dashboard` | KPI summary | ✅ |
-| `GET` | `/api/reports` | Detailed report | ✅ |
+For detailed request and response schemas, visit the FastAPI Swagger documentation at `/docs`.
 
 ---
 
 ## 👥 Role-Based Access Control
 
-TransitOps implements a strict, 4-tier RBAC system:
+The application supports role-based access for different operational responsibilities.
 
-| Role | Dashboard | Vehicles | Drivers | Trips | Maintenance | Finance |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| 👑 **Fleet Manager** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 🚛 **Driver** | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
-| 🛡️ **Safety Officer** | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ |
-| 💰 **Financial Analyst** | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ |
-
----
-
-## 🌟 Bonus Features
-
-| Feature | Description |
+| Role | Responsibilities |
 |---|---|
-| 🌙 **Dark / Light Mode** | System-wide theme with `localStorage` persistence |
-| 🎨 **Claymorphism UI** | Premium, modern design system with glassmorphism cards |
-| ✅ **Business Rule Validation** | Cargo weight checked against vehicle capacity on trip creation |
-| 🔄 **Auto Status Sync** | Dispatching a trip auto-marks vehicle + driver as "On Trip" |
-| 🛡️ **Safety Score Tracking** | Color-coded driver safety scores with expiry alerts |
-| ⚡ **Auto Fuel Calculations** | Total fuel cost auto-calculates from liters × cost-per-liter |
-| 📱 **Responsive Design** | Fully functional on mobile and tablet |
-| 🔍 **Live Search & Sort** | All data tables support real-time search and column sorting |
+| Fleet Manager | Fleet operations and resource management |
+| Driver | Driver-related trip operations |
+| Safety Officer | Driver safety and maintenance monitoring |
+| Financial Analyst | Fuel and expense management |
+
+Access to individual operations is controlled by backend authorization rules.
 
 ---
 
-## 🔭 Future Scope
+## 🔭 Roadmap
 
-- 📍 **GPS Live Tracking** — Real-time vehicle location on interactive maps
-- 🤖 **AI Trip Optimizer** — Smart route and vehicle recommendations
-- 📲 **Mobile App** — React Native driver companion app
-- 📊 **Advanced Analytics** — Charts, cost trends, and fuel efficiency graphs
-- 🔔 **Push Notifications** — Driver alerts, maintenance reminders
-- 🌍 **Multi-Tenant SaaS** — Support multiple fleet companies on one platform
-- 📄 **PDF Reports** — Exportable financial and operational reports
+Potential areas for further development:
+
+- [ ] Real-time GPS vehicle tracking.
+- [ ] Interactive route visualization.
+- [ ] AI-powered trip and route optimization.
+- [ ] Predictive vehicle maintenance.
+- [ ] Advanced fleet analytics.
+- [ ] Automated maintenance notifications.
+- [ ] PDF report generation.
+- [ ] Mobile application for drivers.
+- [ ] Multi-tenant fleet management.
 
 ---
 
+## 🤝 Contributing
 
-### Commit Convention
-We follow [Conventional Commits](https://www.conventionalcommits.org/):
-- `feat:` — New feature
-- `fix:` — Bug fix
-- `docs:` — Documentation update
-- `style:` — UI/styling changes
-- `refactor:` — Code refactoring
-- `test:` — Adding tests
+Contributions, suggestions, and feedback are welcome.
+
+If you would like to contribute:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Test your implementation.
+5. Submit a pull request.
+
+Follow conventional commit messages:
+
+- `feat:` New functionality
+- `fix:` Bug fixes
+- `docs:` Documentation
+- `refactor:` Code improvements
+- `test:` Tests
+
+---
+
+## 📄 License & Attribution
+
+Review the applicable license and original project terms before redistributing or modifying inherited code. Appropriate attribution for reused components must be retained.
 
 ---
 
 <div align="center">
 
-Built with ❤️ 
+**TransFleet**
+
+*Building smarter fleet management solutions.*
 
 </div>
-
