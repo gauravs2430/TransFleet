@@ -13,7 +13,7 @@ async def test_register_login_and_me(client):
     reg = await client.post(
         "/api/auth/register",
         json={
-            "email": "manager1@transitops.test",
+            "email": "manager1@example.com",
             "password": "StrongPassword123!",
             "role": "manager",
             "name": "Alex Manager",
@@ -25,7 +25,7 @@ async def test_register_login_and_me(client):
     dup = await client.post(
         "/api/auth/register",
         json={
-            "email": "manager1@transitops.test",
+            "email": "manager1@example.com",
             "password": "StrongPassword123!",
             "role": "manager",
             "name": "Alex Manager",
@@ -36,14 +36,14 @@ async def test_register_login_and_me(client):
     # Wrong password rejected
     bad_login = await client.post(
         "/api/auth/login",
-        data={"username": "manager1@transitops.test", "password": "WrongPassword"},
+        data={"username": "manager1@example.com", "password": "WrongPassword"},
     )
     assert bad_login.status_code == 400
 
     # Valid login
     login = await client.post(
         "/api/auth/login",
-        data={"username": "manager1@transitops.test", "password": "StrongPassword123!"},
+        data={"username": "manager1@example.com", "password": "StrongPassword123!"},
     )
     assert login.status_code == 200
     token = login.json()["access_token"]
@@ -51,7 +51,7 @@ async def test_register_login_and_me(client):
     # /me with token
     me = await client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"})
     assert me.status_code == 200
-    assert me.json()["email"] == "manager1@transitops.test"
+    assert me.json()["email"] == "manager1@example.com"
     assert "password" not in me.json()
 
 
@@ -63,7 +63,7 @@ async def test_me_unauthenticated_returns_401(client):
 
 @pytest.mark.asyncio
 async def test_vehicles_crud_and_duplicate_guard(client, make_auth_headers):
-    mgr_headers = await make_auth_headers("manager", "veh_mgr@transitops.test")
+    mgr_headers = await make_auth_headers("manager", "veh_mgr@example.com")
 
     # Create
     create = await client.post(
@@ -125,7 +125,7 @@ async def test_vehicles_crud_and_duplicate_guard(client, make_auth_headers):
 
 @pytest.mark.asyncio
 async def test_vehicles_rbac_blocks_driver_mutations(client, make_auth_headers):
-    drv_headers = await make_auth_headers("driver", "veh_drv@transitops.test")
+    drv_headers = await make_auth_headers("driver", "veh_drv@example.com")
 
     # Driver can read vehicles
     get_resp = await client.get("/api/vehicles", headers=drv_headers)
@@ -149,8 +149,8 @@ async def test_vehicles_rbac_blocks_driver_mutations(client, make_auth_headers):
 
 @pytest.mark.asyncio
 async def test_drivers_crud_and_rbac(client, make_auth_headers):
-    safety_headers = await make_auth_headers("safety officer", "drv_safety@transitops.test")
-    drv_headers = await make_auth_headers("driver", "drv_user@transitops.test")
+    safety_headers = await make_auth_headers("safety officer", "drv_safety@example.com")
+    drv_headers = await make_auth_headers("driver", "drv_user@example.com")
 
     # Driver role blocked from /api/drivers
     blocked = await client.get("/api/drivers", headers=drv_headers)
@@ -207,8 +207,8 @@ async def test_drivers_crud_and_rbac(client, make_auth_headers):
 
 @pytest.mark.asyncio
 async def test_maintenance_auto_syncs_vehicle_to_in_shop(client, make_auth_headers):
-    mgr_headers = await make_auth_headers("manager", "maint_mgr@transitops.test")
-    fin_headers = await make_auth_headers("financial analyst", "maint_fin@transitops.test")
+    mgr_headers = await make_auth_headers("manager", "maint_mgr@example.com")
+    fin_headers = await make_auth_headers("financial analyst", "maint_fin@example.com")
 
     # Financial analyst blocked from maintenance
     assert (await client.get("/api/maintenance", headers=fin_headers)).status_code == 403
@@ -254,8 +254,8 @@ async def test_maintenance_auto_syncs_vehicle_to_in_shop(client, make_auth_heade
 
 @pytest.mark.asyncio
 async def test_expenses_crud_and_rbac(client, make_auth_headers):
-    fin_headers = await make_auth_headers("financial analyst", "exp_fin@transitops.test")
-    safety_headers = await make_auth_headers("safety officer", "exp_safety@transitops.test")
+    fin_headers = await make_auth_headers("financial analyst", "exp_fin@example.com")
+    safety_headers = await make_auth_headers("safety officer", "exp_safety@example.com")
 
     # Safety officer blocked from expenses
     assert (await client.get("/api/expenses", headers=safety_headers)).status_code == 403
