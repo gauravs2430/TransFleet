@@ -7,30 +7,25 @@ router = APIRouter(
 )
 
 
+async def get_trip_status_counts() -> dict:
+    """Aggregate trip counts by status in a single MongoDB $group round-trip."""
+    counts = {"Draft": 0, "On Trip": 0, "Completed": 0, "Cancelled": 0}
+    total = 0
+    async for doc in db.trips.aggregate([{"$group": {"_id": "$status", "count": {"$sum": 1}}}]):
+        status_key = doc.get("_id")
+        count = doc.get("count", 0)
+        total += count
+        if status_key in counts:
+            counts[status_key] = count
+    return {
+        "totalTrips": total,
+        "activeTrips": counts["On Trip"],
+        "completedTrips": counts["Completed"],
+        "cancelledTrips": counts["Cancelled"],
+        "pendingTrips": counts["Draft"],
+    }
+
+
 @router.get("/")
 async def dashboard():
-    total_trips = await db.trips.count_documents({})
-    
-    active_trips = await db.trips.count_documents({
-        "status": "On Trip"
-    })
-    
-    completed_trips = await db.trips.count_documents({
-        "status": "Completed"
-    })
-    
-    cancelled_trips = await db.trips.count_documents({
-        "status": "Cancelled"
-    })
-    
-    pending_trips = await db.trips.count_documents({
-        "status": "Draft"
-    })
-    
-    return {
-        "totalTrips": total_trips,
-        "activeTrips": active_trips,
-        "completedTrips": completed_trips,
-        "cancelledTrips": cancelled_trips,
-        "pendingTrips": pending_trips
-    }
+    return await get_trip_status_counts()

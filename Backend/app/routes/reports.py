@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from database import db
+from app.routes.dashboard import get_trip_status_counts
 
 router = APIRouter(
     prefix="/reports",
@@ -9,30 +9,13 @@ router = APIRouter(
 
 @router.get("/")
 async def reports():
-    total_trips = await db.trips.count_documents({})
-    
-    draft_trips = await db.trips.count_documents({
-        "status": "Draft"
-    })
-    
-    active_trips = await db.trips.count_documents({
-        "status": "On Trip"
-    })
-    
-    completed_trips = await db.trips.count_documents({
-        "status": "Completed"
-    })
-    
-    cancelled_trips = await db.trips.count_documents({
-        "status": "Cancelled"
-    })
-    
+    counts = await get_trip_status_counts()
     return {
         "summary": {
-            "totalTrips": total_trips,
-            "draftTrips": draft_trips,
-            "activeTrips": active_trips,
-            "completedTrips": completed_trips,
-            "cancelledTrips": cancelled_trips
+            "totalTrips": counts["totalTrips"],
+            "draftTrips": counts["pendingTrips"],
+            "activeTrips": counts["activeTrips"],
+            "completedTrips": counts["completedTrips"],
+            "cancelledTrips": counts["cancelledTrips"],
         }
     }
