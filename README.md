@@ -390,13 +390,6 @@ Follow conventional commit messages:
 - `refactor:` Code improvements
 - `test:` Tests
 
----
-
-## 📄 License & Attribution
-
-Review the applicable license and original project terms before redistributing or modifying inherited code. Appropriate attribution for reused components must be retained.
-
----
 
 <div align="center">
 
